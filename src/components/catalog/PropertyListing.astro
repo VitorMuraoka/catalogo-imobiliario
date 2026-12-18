@@ -1,0 +1,136 @@
+---
+import PropertyCard from "../property/PropertyCard.astro";
+import "../../styles/pages/catalog/property-listing.css";
+
+interface Props {
+  properties: {
+    slug: string;
+    title: string;
+    categoryLabel: string;
+    purposeLabel: string;
+    city: string;
+    neighborhood: string;
+    priceLabel: string;
+    image?: string;
+    imageAlt?: string;
+    features: string[];
+  }[];
+}
+
+const { properties } = Astro.props;
+---
+
+<section class="property-listing" aria-label="Imóveis disponíveis">
+  <div class="property-listing__container page-shell">
+    <header class="property-listing__header">
+      <div>
+        <p class="property-listing__eyebrow">OPORTUNIDADES DISPONÍVEIS</p>
+        <h2 class="property-listing__title">Imóveis para você</h2>
+      </div>
+
+      <p class="property-listing__count" aria-live="polite">
+        <span data-property-count>{properties.length}</span>
+        imóveis encontrados
+      </p>
+    </header>
+
+    <div class="property-listing__grid" data-property-grid>
+      {properties.map((property) => (
+        <div
+          data-property-item
+          data-purpose={property.purposeLabel}
+          data-category={property.categoryLabel}
+          data-city={property.city}
+          data-neighborhood={property.neighborhood}
+        >
+          <PropertyCard property={property} />
+        </div>
+      ))}
+    </div>
+
+    <div class="property-listing__empty" data-property-empty hidden>
+      <h3>Nenhum imóvel encontrado</h3>
+      <p>
+        Não encontramos imóveis disponíveis com esses critérios. Experimente
+        modificar sua pesquisa.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const normalize = (value: string) =>
+    value
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+
+  const searchParams = new URLSearchParams(window.location.search);
+
+  const purpose = searchParams.get("finalidade") || "";
+  const category = searchParams.get("categoria") || "";
+  const location = searchParams.get("localizacao") || "";
+
+  const purposeSelect = document.querySelector<HTMLSelectElement>(
+    '[name="finalidade"]',
+  );
+
+  const categorySelect =
+    document.querySelector<HTMLSelectElement>('[name="categoria"]');
+
+  const locationInput = document.querySelector<HTMLInputElement>(
+    '[name="localizacao"]',
+  );
+
+  const propertyItems = document.querySelectorAll<HTMLElement>(
+    "[data-property-item]",
+  );
+
+  const propertyCount = document.querySelector("[data-property-count]");
+
+  const propertyEmpty = document.querySelector<HTMLElement>(
+    "[data-property-empty]",
+  );
+
+  if (purposeSelect) purposeSelect.value = purpose;
+  if (categorySelect) categorySelect.value = category;
+  if (locationInput) locationInput.value = location;
+
+  let visibleCount = 0;
+
+  propertyItems.forEach((item) => {
+    const matchesPurpose =
+      !purpose ||
+      (purpose === "venda" && item.dataset.purpose === "À venda") ||
+      (purpose === "aluguel" && item.dataset.purpose === "Para alugar");
+
+    const matchesCategory =
+      !category ||
+      normalize(item.dataset.category || "") === normalize(category);
+
+    const searchTerm = normalize(location);
+
+    const city = normalize(item.dataset.city || "");
+    const neighborhood = normalize(item.dataset.neighborhood || "");
+
+    const matchesLocation =
+      !searchTerm ||
+      city.includes(searchTerm) ||
+      neighborhood.includes(searchTerm);
+
+    const isVisible = matchesPurpose && matchesCategory && matchesLocation;
+
+    item.hidden = !isVisible;
+
+    if (isVisible) visibleCount++;
+  });
+
+  if (propertyCount) {
+    propertyCount.textContent = String(visibleCount);
+  }
+
+  if (propertyEmpty) {
+    propertyEmpty.hidden = visibleCount > 0;
+  }
+</script>

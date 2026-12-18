@@ -1,0 +1,19 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "../components/home/Hero.astro";
+import PropertySearch from "../components/home/PropertySearch.astro";
+import FeaturedProperties from "../components/home/FeaturedProperties.astro";
+import BrokerIntroduction from "../components/home/BrokerIntroduction.astro";
+import PropertyOwnerCTA from "../components/home/PropertyOwnerCTA.astro";
+---
+
+<MainLayout
+  title="Catálogo Imobiliário"
+  description="Encontre imóveis para comprar ou alugar."
+>
+  <Hero />
+  <PropertySearch />
+  <FeaturedProperties />
+  <BrokerIntroduction />
+  <PropertyOwnerCTA />
+</MainLayout>

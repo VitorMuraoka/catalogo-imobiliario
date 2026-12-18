@@ -1,0 +1,365 @@
+/* ========================================
+   HERO — Estrutura principal
+======================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: clamp(36rem, 65vw, 46rem);
+  align-items: center;
+  overflow: hidden; /*the css overflow property controls what happens to content that is too big to fit 
+  into an area. 
+  overflow: hidden: the overflow is clipped, and the rest of the content is hidden.
+  */
+  background-color: var(--navy-deep);
+}
+
+/* ========================================
+   HERO — Imagem de fundo
+======================================== */
+
+.hero__background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(16, 33, 55, 0.88) 0%,
+      rgba(16, 33, 55, 0.68) 45%,
+      rgba(16, 33, 55, 0.18) 100%
+    ),
+    url("/images/hero-house.png");
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* ========================================
+   HERO — Container e conteúdo
+======================================== */
+
+.hero__container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-block: 5rem; /*sets padding along an element's logical block axis (top and bottom in standard horizontal text)*/
+}
+
+.hero__content {
+  width: min(
+    var(--container-wide),
+    calc(100% - 40px)
+  ); /*a função CSS min(A,B) recebe dois ou mais valores
+  e sempre escolhe o menor deles no momento em que o navegador renderiza a página*/
+  margin-inline: auto;
+}
+
+/* ========================================
+   HERO — Conteúdo textual
+======================================== */
+
+.hero__eyebrow {
+  margin-bottom: 1.25rem;
+  color: #d5e2ed;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  max-width: 38rem;
+  margin-bottom: 1.5rem;
+  color: var(--white);
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.hero__description {
+  max-width: 32rem;
+  margin-bottom: 2rem;
+  color: #e1e7ed;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* ========================================
+   HERO — Botões
+======================================== */
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero__button {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--border-radius);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.hero__button--primary {
+  background-color: var(--white);
+  color: var(--navy);
+}
+
+.hero__button--primary:hover {
+  background-color: var(--pale-blue);
+  transform: translateY(-2px);
+}
+
+.hero__button--secondary {
+  border-color: rgba(255, 255, 255, 0.65);
+  background-color: transparent;
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+}
+.hero__button-icon {
+  font-size: 1.25rem;
+}
+.hero__button--secondary:hover {
+  border-color: var(
+    --white
+  ); /*the var function is used to insert the value of a CSS variable.*/
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.hero__button:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px; /*adds space between the outline and the edge/border of an element.*/
+}
+
+/* ========================================
+   HERO — Responsividade
+======================================== */
+
+@media (max-width: 48rem) {
+  .hero {
+    min-height: 38rem;
+  }
+
+  .hero__container {
+    padding-block: 4rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2.25rem, 8vw, 3.25rem);
+  }
+
+  .hero__background {
+    background-image:
+      linear-gradient(90deg, rgba(16, 33, 55, 0.85), rgba(16, 33, 55, 0.55)),
+      url("../../../public/images/hero-house.png");
+
+    background-position: center;
+  }
+}
+
+@media (max-width: 30rem) {
+  .hero {
+    min-height: 36rem;
+  }
+
+  .hero__container {
+    padding-block: 3rem;
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 1rem;
+  }
+
+  .hero__title {
+    font-size: 2.25rem;
+  }
+
+  .hero__description {
+    font-size: 0.9375rem;
+  }
+
+  .hero__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero__button {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   PROPERTY SEARCH — Posicionamento
+======================================== */
+
+.search-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: -4rem;
+}
+
+/* ========================================
+   PROPERTY SEARCH — Painel
+======================================== */
+
+.search-panel {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    minmax(0, 1.2fr)
+    auto;
+  align-items: end;
+
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--border-radius);
+  background-color: var(--white);
+  box-shadow: 0 0.75rem 2.5rem rgba(16, 33, 55, 0.1);
+}
+
+/* ========================================
+   PROPERTY SEARCH — Campos
+======================================== */
+
+.search-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding-inline: 1.25rem;
+  border-right: 1px solid #d1d5db;
+}
+/* Primeiro item sem padding esquerdo extra para alinhar com a borda do painel */
+.search-field:first-child {
+  padding-left: 0;
+}
+
+.search-field label {
+  color: var(--navy);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.search-field select {
+  width: 100%;
+  min-width: 0;
+  height: 3.25rem;
+  padding-inline: 0.875rem; /*padding-inline is the space from its border to its content in the inline direction*/
+
+  border: 1px solid transparent;
+  border-radius: var(--border-radius);
+  outline: none;
+
+  background-color: var(--white);
+  color: var(--text);
+  font-size: 0.875rem;
+
+  transition: border-color var(--transition-fast);
+}
+
+.search-field select:focus,
+.search-field input:focus {
+  border-color: var(--blue);
+}
+
+.search-field input::placeholder {
+  color: var(--muted);
+}
+
+/* ========================================
+   PROPERTY SEARCH — Botão
+======================================== */
+
+.search-button {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  margin-left: 1.25rem; /* Cria o respiro entre a linha divisória e o botão */
+
+  padding-inline: 1.25rem;
+  border: 1px solid var(--navy);
+  border-radius: var(--border-radius);
+
+  background-color: var(--navy);
+  color: var(--white);
+
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.search-button:hover {
+  background-color: var(--navy-deep);
+  transform: translateY(-2px);
+}
+
+.search-button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   PROPERTY SEARCH — Responsividade
+======================================== */
+
+@media (max-width: 48rem) {
+  .search-wrap {
+    margin-top: -2.5rem;
+  }
+
+  .search-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+
+  .search-button {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 30rem) {
+  .search-wrap {
+    margin-top: -2rem;
+  }
+
+  .search-panel {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .search-button {
+    grid-column: auto;
+    width: 100%;
+  }
+}

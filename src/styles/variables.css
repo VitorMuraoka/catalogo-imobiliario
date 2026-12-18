@@ -1,0 +1,40 @@
+:root {
+  /* Cores principais */
+  --navy: #172b46;
+  --navy-deep: #102137;
+  --blue: #416b8c;
+  --pale-blue: #eaf0f4;
+
+  /* Cores neutras */
+  --light: #f4f5f7;
+  --text: #333d49;
+  --muted: #737d89;
+  --line: #dfe4e8;
+  --white: #ffffff;
+
+  /* Cores de destaque */
+  --green: #25d366;
+
+  /* Tipografia */
+  --font-primary: "Manrope", sans-serif;
+
+  /* Larguras de conteúdo */
+  --container-width: 1180px;
+  --container-wide: 1240px;
+
+  /* Espaçamentos */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+
+  /* Bordas */
+  --border-width: 1px;
+  --border-radius: 3px;
+
+  /* Transições */
+  --transition-fast: 0.2s ease;
+}

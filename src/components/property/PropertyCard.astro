@@ -1,0 +1,75 @@
+---
+import "../../styles/components/property-card.css";
+
+interface Props {
+  property: {
+    slug: string;
+    title: string;
+    categoryLabel: string;
+    purposeLabel: string;
+    city: string;
+    neighborhood: string;
+    priceLabel: string;
+    image?: string;
+    imageAlt?: string;
+    features: string[];
+  };
+}
+
+const { property } = Astro.props;
+---
+
+<article class="property-card">
+  <!-- the article tag specifies independent, self-contained content
+  an article should make sense on its own and it should be possible to distribute it independently from
+  the rest of the site. 
+  -->
+  <a
+    class="property-card__link"
+    href={`/imoveis/${property.slug}/`}
+    aria-label={`Ver detalhes de ${property.title}`}
+  >
+    <div class="property-card__image">
+      {property.image ? (
+        <img
+          src={property.image}
+          alt={property.imageAlt || property.title}
+          loading="lazy"
+        /> //lazy loading is a strategy to identify resources as non-blocking and load these only when needed.
+      ) : (
+        <span>Imagem do imóvel</span>
+      )}
+      <span class="property-card__purpose">{property.purposeLabel}</span>{" "}
+      <!-- the span element is a generic 
+      *inline* container for phrasing content, which does not inheretly represent anything.
+       -->
+    </div>
+
+    <div class="property-card__content">
+      <p class="property-card__category">{property.categoryLabel}</p>
+
+      <h3 class="property-card__title">{property.title}</h3>
+
+      <p class="property-card__location">
+        {property.neighborhood}, {property.city}
+      </p>
+
+      <div class="property-card__features">
+        {property.features.slice(0, 3).map((feature) => (
+          //estudar função slice do javascript
+
+          <span>{feature}</span>
+        ))}
+      </div>
+
+      <div class="property-card__footer">
+        <strong class="property-card__price">{property.priceLabel}</strong>
+
+        <span class="property-card__action">
+          Ver detalhes
+          <span aria-hidden="true">→</span>
+        </span>
+      </div>
+    </div>
+  </a>
+</article>

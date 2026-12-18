@@ -1,0 +1,58 @@
+---
+import "../../styles/components/footer.css";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-main">
+      <!-- Identidade do catálogo -->
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">
+          <span class="footer-logo__mark">IM</span>
+
+          <span class="footer-logo__text">
+            <strong>Imóveis</strong>
+            <small>Consultoria imobiliária</small>
+          </span>
+        </a>
+
+        <p class="footer-description">
+          Encontre oportunidades imobiliárias com atendimento próximo e
+          personalizado.
+        </p>
+      </div>
+
+      <!-- Navegação -->
+      <div class="footer-navigation">
+        <h3 class="footer-title">Navegação</h3>
+
+        <nav aria-label="Navegação do rodapé">
+          <a href="/">Início</a>
+          <a href="/imoveis/">Imóveis</a>
+          <a href="/sobre/">Sobre</a>
+          <a href="/contato/">Contato</a>
+        </nav>
+      </div>
+
+      <!-- Contato -->
+      <div class="footer-contact">
+        <h3 class="footer-title">Entre em contato</h3>
+
+        <p>Está procurando um imóvel ou deseja anunciar uma propriedade?</p>
+
+        <a href="/contato/" class="footer-contact__link">
+          Fale conosco
+        </a>
+      </div>
+    </div>
+
+    <!-- Base do rodapé -->
+    <div class="footer-bottom">
+      <p>© {currentYear} Imóveis. Todos os direitos reservados.</p>
+
+      <p>Consultoria imobiliária</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,42 @@
+<section class="search-wrap page-shell" aria-label="Busca de imóveis">
+  <form class="search-panel" action="/imoveis/" method="GET">
+    <div class="search-field">
+      <label for="purpose">Finalidade</label>
+
+      <select id="purpose" name="finalidade">
+        <option value="">Comprar ou alugar</option>
+        <option value="venda">Comprar</option>
+        <option value="aluguel">Alugar</option>
+      </select>
+    </div>
+
+    <div class="search-field">
+      <label for="category">Tipo de imóvel</label>
+
+      <select id="category" name="categoria">
+        <option value="">Todos os tipos</option>
+        <option value="residencial">Residencial</option>
+        <option value="terreno">Terreno</option>
+        <option value="comercial">Comercial</option>
+        <option value="galpao">Galpão</option>
+      </select>
+    </div>
+
+    <div class="search-field">
+      <label for="location">Localização</label>
+
+      <select id="location" name="localizacao">
+        <option value="">Todas as localizações</option>
+        <option value="sorocaba">Sorocaba</option>
+        <option value="saoPaulo">São Paulo</option>
+        <option value="tatui">Tatuí</option>
+        <option value="pousoAlegre">Pouso Alegre</option>
+      </select>
+    </div>
+
+    <button class="search-button" type="submit">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      Buscar imóveis
+    </button>
+  </form>
+</section>

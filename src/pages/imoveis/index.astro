@@ -1,0 +1,24 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+
+import CatalogIntroduction from "../../components/catalog/CatalogIntroduction.astro";
+import PropertyFilters from "../../components/catalog/PropertyFilters.astro";
+import PropertyListing from "../../components/catalog/PropertyListing.astro";
+
+import { getPublishedProperties } from "../../services/property-service.js";
+
+import "../../styles/pages/catalog/catalog.css";
+
+const properties = getPublishedProperties();
+---
+
+<MainLayout
+  title="Imóveis disponíveis | Catálogo Imobiliário"
+  description="Explore imóveis residenciais, comerciais, terrenos e galpões para comprar ou alugar."
+>
+  <div class="catalog-page">
+    <CatalogIntroduction />
+    <PropertyFilters />
+    <PropertyListing properties={properties} />
+  </div>
+</MainLayout>

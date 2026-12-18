@@ -1,0 +1,71 @@
+---
+import "../../styles/components/header.css";
+---
+
+<header class="site-header">
+  <!-- header elements represents a container for introductory content or 
+    a set of navigational links -->
+  <div class="nav-shell">
+    <a href="/" class="site-logo" aria-label="Página inicial">
+      <!-- a tag defines a hyperlink -->
+      <span class="site-logo__mark">CM</span>
+      <!-- span tag is an inline container used to mark up a part of a text, or a part of a document -->
+      <span class="site-logo__text">
+        <strong>Catálogo Imobiliário</strong>
+        <!-- strong tag is used to define a text with strong importance. 
+         The content inside is typically displayed in bold -->
+        <small>Consultoria imobiliária</small>
+        <!-- small tag represents side-comments and small print 
+        independent of its styled presentation  -->
+      </span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+      <!-- cria menu hamburguer que vai ser estilizado -->
+    </button>
+
+    <nav class="main-navigation" id="main-navigation">
+      <!-- nav tag defines a set of navigation links -->
+      <a href="/" class="navigation-link">
+        Início
+      </a>
+      <a href="/imoveis/" class="navigation-link">
+        Imóveis
+      </a>
+      <a href="/sobre/" class="navigation-link">
+        Sobre
+      </a>
+      <a href="" class="navigation-link">
+        Contato
+      </a>{" "}
+      <!-- desenvolver depois -->
+      <a href="/contato/" class="navigation-link navigation-cta">
+        Falar no WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuToggle = document.querySelector(".menu-toggle");
+  const mainNavigation = document.querySelector("#main-navigation");
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = mainNavigation?.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Fechar menu" : "Abrir menu",
+    );
+  });
+</script>

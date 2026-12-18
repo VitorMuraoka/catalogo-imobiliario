@@ -1,0 +1,96 @@
+.featured-properties {
+  padding-block: 5rem; /*defines the logical block start and end padding of an elemen*/
+  background-color: var(--white);
+}
+
+.featured-properties__container {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.featured-properties__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.featured-properties__eyebrow {
+  margin-bottom: 0.75rem;
+  color: var(--blue);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.featured-properties__title {
+  margin-bottom: 0.75rem;
+  color: var(--navy);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.featured-properties__description {
+  max-width: 34rem;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.featured-properties__link {
+  display: inline-flex;
+  flex-shrink: 0; /* flex shrink indica o quanto o elemento filho pode encolher quando não há espaço
+  suficiente no elemento pai.
+  com flex-shrink: 0, o elemento filho pode encolher junto com os outros para caber no containêr.
+  */
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--line); /*width style and color*/
+
+  color: var(--navy);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.featured-properties__link:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.featured-properties__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 48rem) {
+  .featured-properties {
+    padding-block: 3.5rem;
+  }
+
+  .featured-properties__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .featured-properties__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 36rem) {
+  .featured-properties__grid {
+    grid-template-columns: 1fr;
+  }
+}

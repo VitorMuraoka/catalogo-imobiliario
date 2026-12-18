@@ -1,0 +1,198 @@
+/* ========================================
+   PROPERTY OWNER CTA — Seção
+======================================== */
+
+.property-owner-cta {
+  padding-block: 4rem;
+  background-color: var(--white);
+}
+
+.property-owner-cta__container {
+  position: relative;
+  isolation: isolate; /*Forces the element to create a new stacking context*/
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+
+  padding: 3rem;
+  border-radius: 1rem;
+
+  background: linear-gradient(110deg, var(--navy-deep), var(--navy));
+
+  color: var(--white);
+}
+
+/* ========================================
+   PROPERTY OWNER CTA — Efeito decorativo
+======================================== */
+
+.property-owner-cta__container::before {
+  /*pseudoelemento before cria os círculos sem adicionar
+        elementos ao HTML
+    */
+  content: ""; /*Essa propriedade é necessária para que o pseudo-elemento ::before seja gerado.*/
+
+  position: absolute;
+  z-index: -1;
+
+  top: 50%;
+  right: 12%;
+
+  width: 22rem;
+  aspect-ratio: 1;
+
+  border: 1px solid rgba(255, 255, 255, 0.035);
+  border-radius: 50%;
+
+  background-color: rgba(255, 255, 255, 0.012);
+
+  box-shadow:
+    0 0 0 3rem rgba(255, 255, 255, 0.018),
+    0 0 0 6rem rgba(255, 255, 255, 0.012);
+
+  transform: translate(50%, -50%);
+  pointer-events: none; /*Impede que o pseudo-elemento interfira nas interações do usuário com a página.*/
+}
+
+/* Mantém o conteúdo acima da decoração */
+
+.property-owner-cta__content,
+.property-owner-cta__action {
+  position: relative;
+  z-index: 1;
+}
+
+/* ========================================
+   PROPERTY OWNER CTA — Conteúdo
+======================================== */
+
+.property-owner-cta__content {
+  max-width: 38rem;
+}
+
+.property-owner-cta__eyebrow {
+  margin-bottom: 0.875rem;
+
+  color: #c1ccd7;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.property-owner-cta__title {
+  margin-bottom: 1rem;
+
+  color: var(--white);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.property-owner-cta__description {
+  max-width: 34rem;
+  margin-bottom: 0;
+
+  color: #d0d9e2;
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+/* ========================================
+   PROPERTY OWNER CTA — Ação
+======================================== */
+
+.property-owner-cta__action {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.property-owner-cta__button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+
+  padding: 0.875rem 1.25rem;
+  border: 1px solid var(--white);
+  border-radius: var(--border-radius);
+
+  background-color: var(--green);
+  color: var(--navy-deep);
+
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.property-owner-cta__button:hover {
+  background-color: transparent;
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.property-owner-cta__button:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+.property-owner-cta__action small {
+  color: #c1ccd7;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+
+/* ========================================
+   RESPONSIVIDADE — Tablets
+======================================== */
+
+@media (max-width: 48rem) {
+  .property-owner-cta {
+    padding-block: 3rem;
+  }
+
+  .property-owner-cta__container {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem;
+  }
+
+  .property-owner-cta__container::before {
+    right: -15%;
+    width: 18rem;
+  }
+}
+
+/* ========================================
+   RESPONSIVIDADE — Celulares
+======================================== */
+
+@media (max-width: 36rem) {
+  .property-owner-cta__container {
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .property-owner-cta__action {
+    width: 100%;
+  }
+
+  .property-owner-cta__button {
+    width: 100%;
+    white-space: normal;
+  }
+}

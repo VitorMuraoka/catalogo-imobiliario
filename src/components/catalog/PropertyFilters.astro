@@ -1,0 +1,81 @@
+---
+import "../../styles/pages/catalog/property-filters.css";
+
+const searchParams = Astro.url.searchParams;
+
+const finalidade = searchParams.get("finalidade") || "";
+const categoria = searchParams.get("categoria") || "";
+const localizacao = searchParams.get("localizacao") || "";
+---
+
+<section class="property-filters" aria-label="Filtros de imóveis">
+  <form class="property-filters__form" action="/imoveis/" method="GET">
+    <div class="property-filters__field">
+      <label for="filter-purpose">Finalidade</label>
+
+      <select id="filter-purpose" name="finalidade">
+        <option value="" selected={finalidade === ""}>
+          Comprar ou alugar
+        </option>
+
+        <option value="venda" selected={finalidade === "venda"}>
+          Comprar
+        </option>
+
+        <option value="aluguel" selected={finalidade === "aluguel"}>
+          Alugar
+        </option>
+      </select>
+    </div>
+
+    <div class="property-filters__field">
+      <label for="filter-category">Tipo de imóvel</label>
+
+      <select id="filter-category" name="categoria">
+        <option value="" selected={categoria === ""}>
+          Todas as categorias
+        </option>
+
+        <option value="residencial" selected={categoria === "residencial"}>
+          Residencial
+        </option>
+
+        <option value="terreno" selected={categoria === "terreno"}>
+          Terreno
+        </option>
+
+        <option value="comercial" selected={categoria === "comercial"}>
+          Comercial
+        </option>
+
+        <option value="galpao" selected={categoria === "galpao"}>
+          Galpão
+        </option>
+      </select>
+    </div>
+
+    <div class="property-filters__field">
+      <label for="filter-location">Localização</label>
+
+      <input
+        id="filter-location"
+        type="search"
+        name="localizacao"
+        placeholder="Cidade ou bairro"
+        value={localizacao}
+      />
+    </div>
+
+    <button class="property-filters__button" type="submit">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      Buscar imóveis
+    </button>
+  </form>
+  <script>
+    console.log("URL no navegador:", window.location.href);
+    console.log(
+      "Finalidade no navegador:",
+      new URLSearchParams(window.location.search).get("finalidade"),
+    );
+  </script>
+</section>

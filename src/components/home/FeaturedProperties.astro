@@ -1,0 +1,40 @@
+---
+import PropertyCard from "../property/PropertyCard.astro";
+import { getFeaturedProperties } from "../../services/property-service.js";
+import "../../styles/pages/home/featured-properties.css";
+
+const featuredProperties = getFeaturedProperties();
+---
+
+<section class="featured-properties">
+  <div class="featured-properties__container page-shell">
+    <header class="featured-properties__header">
+      <div>
+        <p class="featured-properties__eyebrow">OPORTUNIDADES SELECIONADAS</p>
+
+        <h2 class="featured-properties__title">Imóveis em destaque</h2>
+
+        <p class="featured-properties__description">
+          Confira algumas oportunidades selecionadas para você.
+        </p>
+      </div>
+
+      <a class="featured-properties__link" href="/imoveis/">
+        Ver todos os imóveis
+        <span aria-hidden="true">→</span>
+      </a>
+    </header>
+
+    {featuredProperties.length > 0 ? (
+      <div class="featured-properties__grid">
+        {featuredProperties.map((property) => (
+          <PropertyCard property={property} />
+        ))}
+      </div>
+    ) : (
+      <p class="featured-properties__empty">
+        No momento, não há imóveis em destaque.
+      </p>
+    )}
+  </div>
+</section>

@@ -1,0 +1,40 @@
+---
+//frontmatter: onde pode-se escrever JavaScript, importar arquivos e definir informações que serão
+//pelo componente astro.
+
+import "../styles/global.css";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+const {
+  title = "Catálogo Imobiliário",
+  description = "Encontre imóveis para comprar ou alugar.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content={description} />
+
+    <meta name="theme-color" content="#172b46" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <title>{title}</title>
+  </head>
+
+  <body>
+    <Header />
+    <main id="main-content">
+      <slot />
+      <!--Representa o espaço reservado para o conteúdo de cada página. -->
+      <!--O Astro substituirá o <slot /> pelo conteúdo colocado entre as tags de MainLayout. -->
+    </main>
+    <Footer />
+  </body>
+</html>

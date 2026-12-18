@@ -1,0 +1,51 @@
+[
+  {
+    "id": "IMV-001",
+    "slug": "casa-com-quintal",
+    "titulo": "Casa com quintal amplo",
+    "categoria": "residencial",
+    "finalidade": "venda",
+    "cidade": "Cidade exemplo",
+    "bairro": "Bairro exemplo",
+    "precoVenda": 650000,
+    "exibirPrecoVenda": true,
+    "areaConstruida": 180,
+    "quartos": 3,
+    "vagas": 2,
+    "imagemCapa": "/images/casa-quintal.png",
+    "destaque": true,
+    "statusPublicacao": "publicado"
+  },
+  {
+    "id": "IMV-002",
+    "slug": "apartamento-com-varanda",
+    "titulo": "Apartamento com varanda",
+    "categoria": "residencial",
+    "finalidade": "aluguel",
+    "cidade": "Cidade exemplo",
+    "bairro": "Bairro exemplo",
+    "precoAluguel": 2800,
+    "exibirPrecoAluguel": true,
+    "areaConstruida": 85,
+    "quartos": 2,
+    "vagas": 1,
+    "imagemCapa": "/images/apartamento-varanda.png",
+    "destaque": true,
+    "statusPublicacao": "publicado"
+  },
+  {
+    "id": "IMV-003",
+    "slug": "terreno-plano",
+    "titulo": "Terreno em ótima localização",
+    "categoria": "terreno",
+    "finalidade": "venda",
+    "cidade": "Cidade exemplo",
+    "bairro": "Bairro exemplo",
+    "precoVenda": 320000,
+    "exibirPrecoVenda": false,
+    "areaTotal": 300,
+    "imagemCapa": "/images/terreno.png",
+    "destaque": true,
+    "statusPublicacao": "publicado"
+  }
+]

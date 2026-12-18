@@ -1,0 +1,180 @@
+/* ========================================
+   ESTRUTURA PRINCIPAL
+======================================== */
+
+.site-footer {
+  background-color: var(--navy-deep);
+  color: var(--white);
+
+  padding-block: clamp(3rem, 5vw, 4rem) 1.5rem;
+}
+
+.footer-container {
+  width: min(
+    var(--container-wide),
+    calc(100% - 40px)
+  ); /*a função CSS min(A,B) recebe dois ou mais valores
+  e sempre escolhe o menor deles no momento em que o navegador renderiza a página*/
+  margin-inline: auto;
+}
+
+/* ========================================
+   ÁREA PRINCIPAL
+======================================== */
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* ========================================
+   IDENTIDADE VISUAL
+======================================== */
+
+.footer-logo {
+  display: inline-flex; /*displays an element as an inline-flex container*/
+  align-items: center;
+  gap: 0.75rem;
+
+  text-decoration: none;
+}
+
+.footer-logo__mark {
+  width: 2.5rem;
+  aspect-ratio: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--white);
+  color: var(--navy);
+
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.0625rem;
+}
+
+.footer-logo__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.footer-logo__text strong {
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+.footer-logo__text small {
+  color: #c1ccd7;
+  font-size: 0.625rem;
+  letter-spacing: 0.03125rem;
+}
+
+.footer-description {
+  max-width: 20rem;
+  margin-top: 1.25rem;
+
+  color: #c1ccd7;
+  font-size: 0.8125rem;
+  line-height: 1.8;
+}
+
+/* ========================================
+   NAVEGAÇÃO E CONTATO
+======================================== */
+
+.footer-title {
+  margin-bottom: 1.25rem;
+
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.footer-navigation nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-navigation a,
+.footer-contact p {
+  color: #c1ccd7;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.footer-navigation a {
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer-navigation a:hover {
+  color: var(--white);
+}
+
+.footer-contact__link {
+  display: inline-block; /*displays an element as an inline-level block container. The element itself 
+  is formatted as an inline element, but you can apply height and width values.
+  */
+  margin-top: 0.75rem;
+
+  color: var(--white);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+/* ========================================
+   BASE DO RODAPÉ
+======================================== */
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-bottom p {
+  margin: 0;
+
+  color: #aebdca;
+  font-size: 0.6875rem;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 48rem) {
+  .footer-container {
+    width: calc(100% - 2rem);
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+
+    padding-bottom: 2.25rem;
+  }
+
+  .footer-description {
+    max-width: 28rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+  }
+}
