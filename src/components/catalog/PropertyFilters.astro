@@ -1,7 +1,8 @@
 ---
 import "../../styles/pages/catalog/property-filters.css";
 
-const searchParams = Astro.url.searchParams;
+const searchParams = Astro.url.searchParams; //capto a url completa da requisição atual no servidor.
+//searchParams é uma instância para ler os parâmetros da query string.
 
 const finalidade = searchParams.get("finalidade") || "";
 const categoria = searchParams.get("categoria") || "";
