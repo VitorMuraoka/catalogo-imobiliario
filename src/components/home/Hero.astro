@@ -1,4 +1,5 @@
 ---
+import { whatsappUrl } from "../../data/contact";
 import "../../styles/pages/home/hero.css";
 ---
 
@@ -23,7 +24,12 @@ import "../../styles/pages/home/hero.css";
           Explorar imóveis
         </a>
 
-        <a href="/contato/" class="hero__button hero__button--secondary">
+        <a
+          href={whatsappUrl}
+          class="hero__button hero__button--secondary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <i
             class="fa-brands fa-whatsapp hero__button-icon"
             aria-hidden="true"
