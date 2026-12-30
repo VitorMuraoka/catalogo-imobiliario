@@ -1,0 +1,47 @@
+---
+import broker from "../../data/broker.js";
+---
+
+<section class="service-area">
+  <div class="service-area__container page-shell">
+
+    <div class="service-area__content">
+      <p class="service-area__eyebrow">
+        ONDE ATUAMOS
+      </p>
+
+      <h2 class="service-area__title">
+        Conhecimento regional para encontrar boas oportunidades.
+      </h2>
+
+      <p class="service-area__description">
+        Nossa atuação contempla {broker.coverage.mainCity}
+        e municípios próximos, conectando clientes a oportunidades
+        residenciais, comerciais e terrenos.
+      </p>
+
+      <div class="service-area__location">
+        <span aria-hidden="true">⌖</span>
+
+        <div>
+          <strong>Região de atendimento</strong>
+          <p>{broker.coverage.mainCity}</p>
+          <p>{broker.coverage.surroundingCities}</p>
+        </div>
+      </div>
+
+      <a href="/imoveis/" class="service-area__link">
+        Explorar imóveis disponíveis
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="service-area__visual" aria-hidden="true">
+      <div class="service-area__visual-content">
+        <span>ATUAÇÃO IMOBILIÁRIA</span>
+        <strong>{broker.coverage.mainCity}</strong>
+      </div>
+    </div>
+
+  </div>
+</section>

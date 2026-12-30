@@ -1,0 +1,48 @@
+---
+import broker from "../../data/broker.js";
+---
+
+<section class="broker-profile">
+  <div class="broker-profile__container page-shell">
+
+    <div class="broker-profile__image">
+      <img
+        src={broker.photo}
+        alt={`Retrato profissional de ${broker.name}`}
+        loading="lazy"
+      />
+    </div>
+
+    <div class="broker-profile__content">
+      <p class="broker-profile__eyebrow">
+        QUEM ESTÁ POR TRÁS DA CONSULTORIA
+      </p>
+
+      <h2 class="broker-profile__title">
+        Atendimento próximo, decisões mais seguras.
+      </h2>
+
+      <h3 class="broker-profile__name">
+        {broker.name}
+      </h3>
+
+      <p class="broker-profile__role">
+        {broker.role}
+      </p>
+
+      <span class="broker-profile__creci">
+        {broker.creci}
+      </span>
+
+      <p class="broker-profile__description">
+        {broker.biography}
+      </p>
+
+      <a href="/contato/" class="broker-profile__link">
+        Entre em contato
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+  </div>
+</section>

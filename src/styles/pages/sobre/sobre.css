@@ -1,0 +1,413 @@
+/* =========================================
+   ABOUT HERO
+========================================= */
+
+.about-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 34rem;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(16, 33, 55, 0.94), rgba(16, 33, 55, 0.72)),
+    url("/images/about-hero.jpg") center / cover no-repeat;
+}
+
+.about-hero__container {
+  position: relative;
+  z-index: 1;
+  padding-block: 6rem;
+}
+
+.about-hero__eyebrow,
+.broker-profile__eyebrow,
+.about-values__eyebrow,
+.service-area__eyebrow,
+.about-cta__eyebrow {
+  margin-bottom: 1rem;
+  color: var(--blue);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12rem;
+}
+
+.about-hero__eyebrow {
+  color: var(--pale-blue);
+}
+
+.about-hero__title {
+  max-width: 53rem;
+  margin-bottom: 1.5rem;
+  color: var(--white);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.about-hero__title span {
+  color: var(--pale-blue);
+}
+
+.about-hero__description {
+  max-width: 39rem;
+  margin-bottom: 2rem;
+  color: var(--pale-blue);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.about-hero__button,
+.broker-profile__link,
+.service-area__link,
+.about-cta__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+  color: var(--white);
+  background-color: var(--navy);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--transition-fast);
+}
+
+.about-hero__button {
+  background-color: var(--white);
+  color: var(--navy);
+}
+
+.about-hero__button:hover {
+  background-color: var(--pale-blue);
+}
+
+.broker-profile__eyebrow {
+  color: var(--navy);
+}
+
+/* =========================================
+   BROKER PROFILE
+========================================= */
+
+.broker-profile {
+  padding-block: 6rem;
+  background-color: var(--pale-blue);
+}
+
+.broker-profile__container {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 5rem;
+}
+
+.broker-profile__image {
+  min-height: 34rem;
+  overflow: hidden;
+  background-color: var(--pale-blue);
+}
+
+.broker-profile__image img {
+  width: 100%;
+  height: 100%;
+  min-height: 34rem;
+  object-fit: cover;
+}
+
+.broker-profile__title {
+  max-width: 36rem;
+  margin-bottom: 2rem;
+  color: var(--navy);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.broker-profile__name {
+  margin-bottom: 0.35rem;
+  color: var(--navy);
+  font-size: 1.125rem;
+}
+
+.broker-profile__role,
+.broker-profile__description {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.broker-profile__creci {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding: 0.4rem 0.75rem;
+  color: var(--navy);
+  background-color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.broker-profile__description {
+  max-width: 38rem;
+  margin-bottom: 1.5rem;
+}
+
+.broker-profile__link:hover,
+.service-area__link:hover {
+  background-color: var(--navy-deep);
+}
+
+/* =========================================
+   ABOUT VALUES
+========================================= */
+
+.about-values {
+  padding-block: 6rem;
+  background-color: var(--navy-deep);
+}
+
+.about-values__header {
+  max-width: 43rem;
+  margin-bottom: 3rem;
+}
+
+.about-values__eyebrow {
+  color: var(--pale-blue);
+}
+
+.about-values__title,
+.service-area__title {
+  margin-bottom: 1rem;
+  color: var(--navy);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.about-values__description {
+  color: var(--pale-blue);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.about-values__header .about-values__title {
+  color: var(--white);
+}
+
+.about-values__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.about-values__card {
+  padding: 2rem;
+  background-color: var(--light);
+  border: 1px solid var(--line);
+}
+
+.about-values__number {
+  display: block;
+  margin-bottom: 2rem;
+  color: var(--blue);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.about-values__card h3 {
+  margin-bottom: 1rem;
+  color: var(--navy);
+  font-size: 1.125rem;
+}
+
+.about-values__card p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.8;
+}
+
+/* =========================================
+   SERVICE AREA
+========================================= */
+
+.service-area {
+  padding-block: 6rem;
+  background-color: var(--white);
+}
+
+.service-area__container {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.service-area__description {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.service-area__location {
+  display: flex;
+  gap: 1rem;
+  margin-block: 2rem;
+  padding: 1.25rem;
+  background-color: var(--light);
+  border: 1px solid var(--line);
+}
+
+.service-area__location > span {
+  color: var(--blue);
+  font-size: 1.5rem;
+}
+
+.service-area__location strong {
+  color: var(--navy);
+  font-size: 0.875rem;
+}
+
+.service-area__location p {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.service-area__visual {
+  display: flex;
+  align-items: flex-end;
+  min-height: 25rem;
+  padding: 2rem;
+  background:
+    linear-gradient(0deg, rgba(16, 33, 55, 0.85), transparent 75%),
+    url("/images/sorocaba.jpg") center / cover no-repeat,
+    var(--navy-deep);
+}
+
+.service-area__visual-content span {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--pale-blue);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1rem;
+}
+
+.service-area__visual-content strong {
+  color: var(--white);
+  font-size: 1.5rem;
+}
+
+/* =========================================
+   ABOUT CTA
+========================================= */
+
+.about-cta {
+  padding-block: 5rem;
+  background-color: var(--navy);
+}
+
+.about-cta__eyebrow {
+  color: var(--pale-blue);
+}
+
+.about-cta__title {
+  margin-bottom: 1rem;
+  color: var(--white);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.about-cta__description {
+  margin-bottom: 1rem;
+  color: var(--pale-blue);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.about-cta__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.about-cta__button {
+  background-color: var(--white);
+  color: var(--navy);
+}
+
+.about-cta__button:hover {
+  background-color: var(--pale-blue);
+}
+
+.about-cta__secondary {
+  color: var(--white);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 56rem) {
+  .broker-profile__container,
+  .service-area__container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .broker-profile__image {
+    max-width: 34rem;
+  }
+
+  .about-values__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-cta__container {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 40rem) {
+  .about-hero {
+    min-height: 32rem;
+  }
+
+  .about-hero__container {
+    padding-block: 4rem;
+  }
+
+  .broker-profile,
+  .about-values,
+  .service-area {
+    padding-block: 4rem;
+  }
+
+  .broker-profile__image,
+  .broker-profile__image img {
+    min-height: 25rem;
+  }
+
+  .about-values__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-area__visual {
+    min-height: 19rem;
+  }
+
+  .about-cta {
+    padding-block: 4rem;
+  }
+}
